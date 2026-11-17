@@ -1,9 +1,9 @@
 <template>
-  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+  <div class="flex flex-wrap gap-2">
     <a-input-search
       v-model:value="searchValue"
       placeholder="Search tasks..."
-      style="width: 240px"
+      class="w-60!"
       @search="store.setFilter('search', searchValue)"
       @change="store.setFilter('search', searchValue)"
       allowClear
@@ -12,14 +12,14 @@
     <a-select
       :value="store.filter.status"
       :options="statusOptions"
-      style="width: 160px"
+      class="w-40!"
       @change="(val) => store.setFilter('status', val)"
     />
 
     <a-select
       :value="store.filter.priority"
       :options="priorityOptions"
-      style="width: 160px"
+      class="w-40!"
       @change="(val) => store.setFilter('priority', val)"
     />
 

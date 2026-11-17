@@ -21,12 +21,12 @@
     <a-row :gutter="16">
       <a-col :span="12">
         <a-form-item label="Priority" name="priority">
-          <a-select v-model:value="formState.priority" :options="formPriorityOptions" style="width: 100%" />
+          <a-select v-model:value="formState.priority" :options="formPriorityOptions" class="w-full!" />
         </a-form-item>
       </a-col>
       <a-col :span="12">
         <a-form-item label="Status" name="status">
-          <a-select v-model:value="formState.status" :options="formStatusOptions" style="width: 100%" />
+          <a-select v-model:value="formState.status" :options="formStatusOptions" class="w-full!" />
         </a-form-item>
       </a-col>
     </a-row>

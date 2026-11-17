@@ -10,26 +10,15 @@
       </div>
     </main>
 
-    <div
-      v-if="modalVisible"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+    <a-modal
+      :open="modalVisible"
+      :title="editingTask ? 'Edit Task' : 'New Task'"
+      :footer="null"
+      destroy-on-close
+      @cancel="closeModal"
     >
-      <div class="bg-white rounded shadow-lg w-full max-w-lg p-6 relative">
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-semibold text-gray-900">
-            {{ editingTask ? "Edit Task" : "New Task" }}
-          </h3>
-          <button
-            type="button"
-            class="text-gray-400 hover:text-gray-600 text-xl font-bold leading-none"
-            @click="closeModal"
-          >
-            &times;
-          </button>
-        </div>
-        <TaskForm :edit-task="editingTask" @close="closeModal" />
-      </div>
-    </div>
+      <TaskForm :edit-task="editingTask" @close="closeModal" />
+    </a-modal>
   </div>
 </template>
 

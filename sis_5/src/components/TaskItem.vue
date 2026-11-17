@@ -1,18 +1,13 @@
 <template>
-  <div style="padding: 12px 0; border-bottom: 1px solid #f0f0f0">
+  <div class="py-3 border-b border-gray-100">
     <a-row align="middle" :gutter="16">
       <a-col :flex="1">
-        <div
-          style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"
-        >
-          <span style="font-weight: 500">{{ task.title }}</span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-medium">{{ task.title }}</span>
           <a-tag :color="priorityColor">{{ task.priority }}</a-tag>
           <a-tag :color="statusColor">{{ statusLabel }}</a-tag>
         </div>
-        <div
-          v-if="task.description"
-          style="color: #8c8c8c; font-size: 13px; margin-top: 2px"
-        >
+        <div v-if="task.description" class="mt-0.5 text-[13px] text-gray-500">
           {{ task.description }}
         </div>
       </a-col>
@@ -22,9 +17,9 @@
           <a-tooltip :title="toggleLabel">
             <a-button size="small" @click="handleToggleStatus(task.id)">
               <template #icon>
-                <check-outlined v-if="task.status === 'completed'" />
-                <caret-right-outlined v-else-if="task.status === 'pending'" />
-                <check-circle-outlined v-else />
+                <caret-right-outlined v-if="task.status === 'pending'" />
+                <check-outlined v-else-if="task.status === 'in-progress'" />
+                <undo-outlined v-else />
               </template>
             </a-button>
           </a-tooltip>
@@ -58,7 +53,7 @@ import { computed } from "vue";
 import {
   CheckOutlined,
   CaretRightOutlined,
-  CheckCircleOutlined,
+  UndoOutlined,
   EditOutlined,
   DeleteOutlined,
 } from "@ant-design/icons-vue";

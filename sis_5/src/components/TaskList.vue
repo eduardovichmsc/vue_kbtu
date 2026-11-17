@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a-row :gutter="16" style="margin-bottom: 16px">
+    <a-row :gutter="16" class="mb-4">
       <a-col :span="6">
         <a-statistic title="Total" :value="store.taskStats.total" />
       </a-col>
